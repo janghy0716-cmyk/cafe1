@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="로스터리강릉, 바다 산책길에 들러 쉬어 가는 작은 카페">
+  <title>로스터리강릉</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">로스터리강릉</a>
+      <nav aria-label="페이지 안내">
+        <a href="#menu">메뉴</a>
+        <a href="#visit">방문 안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="cafe-name">
+      <div class="hero-content">
+        <h1 id="cafe-name">로스터리강릉</h1>
+        <p>바다 산책길에 들러 쉬어 가는 작은 카페</p>
+        <a class="menu-button" href="#reservation">예약 남기기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="hero-photo" src="images/cafe.jpg" width="1536" height="1024"
+        alt="큰 유리창과 조명을 단 나무, 커피 포스터가 보이는 카페 외관">
+    </section>
+
+    <div class="details">
+      <section class="panel" aria-labelledby="menu">
+        <h2 id="menu" tabindex="-1">커피 메뉴</h2>
+        <ul class="menu-list" role="list">
+          <li class="menu-card">
+            <button class="menu-photo-button" type="button" aria-haspopup="dialog" aria-label="아메리카노 사진 크게 보기">
+              <img src="images/menu1.jpg" width="900" height="600" loading="lazy"
+                alt="숲을 배경으로 나무 탁자 위 검은 머그에 담긴 따뜻한 아메리카노">
+            </button>
+            <div class="menu-card-caption"><strong>아메리카노</strong><span>3,900원</span></div>
+          </li>
+          <li class="menu-card">
+            <button class="menu-photo-button" type="button" aria-haspopup="dialog" aria-label="콜드브루 사진 크게 보기">
+              <img src="images/menu2.jpg" width="900" height="600" loading="lazy"
+                alt="투명한 잔에 얼음과 함께 담긴 콜드브루">
+            </button>
+            <div class="menu-card-caption"><strong>콜드브루</strong><span>5,400원</span></div>
+          </li>
+          <li class="menu-card">
+            <button class="menu-photo-button" type="button" aria-haspopup="dialog" aria-label="핸드드립 사진 크게 보기">
+              <img src="images/menu3.jpg" width="900" height="600" loading="lazy"
+                alt="드리퍼와 유리 서버 옆에 놓인 핸드드립 커피">
+            </button>
+            <div class="menu-card-caption"><strong>핸드드립</strong><span>8,500원</span></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel visit" aria-labelledby="visit">
+        <h2 id="visit" tabindex="-1">방문 안내</h2>
+        <dl class="visit-list">
+          <div>
+            <dt>영업시간</dt>
+            <dd>평일 <span class="hours">08:00~16:00</span></dd>
+            <dd class="closed">토·일·공휴일은 쉼</dd>
+          </div>
+          <div>
+            <dt>오시는 길</dt>
+            <dd>바닷가 산책로 근처</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel reservation" aria-labelledby="reservation">
+        <h2 id="reservation" tabindex="-1">예약 메모</h2>
+        <p class="reservation-note">이 브라우저에만 저장되는 메모입니다.</p>
+        <form class="reservation-form" novalidate>
+          <div class="reservation-fields">
+            <div class="reservation-field">
+              <label for="reservation-nickname">별명</label>
+              <input id="reservation-nickname" name="nickname" type="text" maxlength="20" required
+                aria-describedby="reservation-nickname-error">
+              <p class="reservation-error" id="reservation-nickname-error" hidden></p>
+            </div>
+            <div class="reservation-field">
+              <label for="reservation-menu">메뉴</label>
+              <select id="reservation-menu" name="menu" required aria-describedby="reservation-menu-error">
+                <option value="">메뉴를 선택해 주세요</option>
+                <option>아메리카노</option>
+                <option>콜드브루</option>
+                <option>핸드드립</option>
+              </select>
+              <p class="reservation-error" id="reservation-menu-error" hidden></p>
+            </div>
+            <div class="reservation-field">
+              <label for="reservation-quantity">개수</label>
+              <input id="reservation-quantity" name="quantity" type="number" inputmode="numeric" min="1" max="10" step="1" required
+                aria-describedby="reservation-quantity-error">
+              <p class="reservation-error" id="reservation-quantity-error" hidden></p>
+            </div>
+            <div class="reservation-field">
+              <label for="reservation-time">찾을 시간 <span>(선택)</span></label>
+              <input id="reservation-time" name="time" type="time" aria-describedby="reservation-time-error">
+              <p class="reservation-error" id="reservation-time-error" hidden></p>
+            </div>
+          </div>
+          <button class="reservation-save" type="submit">저장</button>
+          <p class="reservation-status" role="status"></p>
+        </form>
+        <ul class="reservation-list" role="list" aria-label="저장한 예약 메모"></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="menu-preview" aria-labelledby="menu-preview-name" aria-describedby="menu-preview-price">
+    <div class="menu-preview-content">
+      <div class="menu-preview-header">
+        <div class="menu-preview-caption">
+          <strong id="menu-preview-name"></strong>
+          <span id="menu-preview-price"></span>
+        </div>
+        <form method="dialog">
+          <button class="menu-preview-close" type="submit" autofocus>닫기</button>
+        </form>
+      </div>
+      <img class="menu-preview-image" src="images/menu1.jpg" width="900" height="600" loading="lazy" alt="">
+    </div>
+  </dialog>
+</body>
+</html>
